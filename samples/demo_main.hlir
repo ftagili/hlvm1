@@ -1,0 +1,21 @@
+program moarvm_v6_demo
+
+function square
+params x:int64
+locals tmp:int64
+block entry
+mul tmp x x
+ret tmp
+endfunction
+
+function main
+locals n:int64 s:int64 acc:int64 one:int64
+block entry
+const n 5
+call1 s square n
+const one 1
+sub acc s one
+print s
+print acc
+ret acc
+endfunction

@@ -1,0 +1,60 @@
+extern("native") int puts(string s);
+extern("native") int putchar(int c);
+extern("native") int readint();
+extern("native") int readchar();
+
+int print_int(int x) {
+    int q = 0;
+    int r = 0;
+
+    if (x < 0) {
+        putchar('-');
+        x = 0 - x;
+    }
+
+    if (x >= 10) {
+        q = x / 10;
+        print_int(q);
+    }
+
+    r = x % 10;
+    putchar('0' + r);
+    return 0;
+}
+
+int main() {
+    int result = 0;
+    int op = 0;
+    int num = 0;
+
+    puts("Calculator ready. Enter +, -, *, / or 0 to finish.\n");
+    op = readchar();
+
+    while (op != '0') {
+        puts("Enter number:\n");
+        num = readint();
+
+        if (op == '+') {
+            result = result + num;
+        } else if (op == '-') {
+            result = result - num;
+        } else if (op == '*') {
+            result = result * num;
+        } else if (op == '/') {
+            if (num != 0) {
+                result = result / num;
+            }
+        }
+
+        puts("Result: ");
+        print_int(result);
+        putchar(10);
+        puts("Next operation (+, -, *, / or 0 to finish):\n");
+        op = readchar();
+    }
+
+    puts("Done. Final result: ");
+    print_int(result);
+    putchar(10);
+    return result;
+}

@@ -1,0 +1,17 @@
+program moarvm_v6_loop
+
+function main
+locals n:int64 i:int64 sum:int64 one:int64
+block entry
+const n 5
+const i 1
+const sum 0
+const one 1
+block loop
+add sum sum i
+add i i one
+sub n n one
+brnz n loop
+print sum
+ret sum
+endfunction
